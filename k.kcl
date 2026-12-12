@@ -1,0 +1,10 @@
+package {
+    name = "num_bfloat"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "num_bfloat.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
