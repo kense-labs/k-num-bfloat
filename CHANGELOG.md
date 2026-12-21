@@ -2,6 +2,11 @@
 
 All notable changes to `k-num-bfloat` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `bfloat_is_nan`, `bfloat_is_inf`, `bfloat_is_finite`, `bfloat_neg`, `bfloat_abs`, `bfloat_add`, and `bfloat_mul`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

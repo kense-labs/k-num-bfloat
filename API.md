@@ -3,8 +3,16 @@
 建议导入名为 `num_bfloat`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-to_bfloat(input, options) -> Result
-bfloat_diagnostic(error) -> Diagnostic
+to_bfloat(x, exact, out) -> i64
+from_bfloat(bits) -> f32
+bfloat_is_nan(b) -> bool
+bfloat_is_inf(b) -> bool
+bfloat_is_finite(b) -> bool
+bfloat_neg(b) -> u16
+bfloat_abs(b) -> u16
+bfloat_add(a, b, exact, out) -> i64
+bfloat_mul(a, b, exact, out) -> i64
+bfloat_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

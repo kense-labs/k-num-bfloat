@@ -14,4 +14,16 @@ fn main() {
         let ok = if want { out.bits == answers[i] && out.inexact == (codes[i] == 2) } else { rc == codes[i] && out.bits == 17 && !out.inexact };
         law(k, want, rc == 0, ok); k += 1;
     } }
+    for i in 16 {
+        var b1 = num_bfloat::BFloat { .. }; var b2 = num_bfloat::BFloat { .. };
+        var s = num_bfloat::BFloat { .. }; var m = num_bfloat::BFloat { .. };
+        let ok = num_bfloat::to_bfloat((i - 8), true, b1) == 0
+            && num_bfloat::to_bfloat(2.0, true, b2) == 0
+            && num_bfloat::bfloat_add(b1.bits, b2.bits, true, s) == 0
+            && num_bfloat::bfloat_mul(b1.bits, b2.bits, true, m) == 0;
+        let post = num_bfloat::bfloat_is_finite(s.bits) && !num_bfloat::bfloat_is_nan(m.bits)
+            && !num_bfloat::bfloat_is_inf(m.bits)
+            && num_bfloat::bfloat_abs(num_bfloat::bfloat_neg(b1.bits)) == num_bfloat::bfloat_abs(b1.bits);
+        law(k + i, true, ok, post);
+    }
 }
