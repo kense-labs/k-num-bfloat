@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `23c8af85d8f5f2bc77e63d13a3a67cf222bacab9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4689d0892c60d1ecace623468d806cc68739ec06`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为binary32 与 bfloat16 双向转换，中点取偶，保留符号零、无穷及可表示的 NaN 载荷。有限输入舍入为无穷时报溢出，精确模式拒绝低位损失。不保证其他浮点运行时保留信号 NaN。
-- [独立判据及枚举](model.k) 生成 288 个观察值，期望为真的有 162 个，为假的有 126 个。
+- [独立判据及枚举](model.k) 生成 304 个观察值，期望为真的有 178 个，为假的有 126 个。
 - 输入边界为正负两种符号、十二个候选区间、六种低位和两种策略。用 Python Fraction 离线比较两个相邻可表示值的精确距离，平局选偶，检查 288 个输出和失败保留。端到端另枚举 65536 个 bfloat16 位模式、最小 NaN 载荷及溢出。
-- 契约文件 SHA-256 为 `ae78dd2bb170814de1242d01c961373830bd96818ea2d323d2597fed509c2315`。
+- 契约文件 SHA-256 为 `3bb08aba7f68b7d83d6a040bb890ac529625402b87ef00947bb521f49c9fc3ef`。
 
 ## 结果
 
 ```text
-states: 575 generated, 288 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=287 Evaluate=287
+states: 607 generated, 304 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=303 Evaluate=303
 VERDICT: PASS
-states: 577 generated, 289 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=288 Evaluate=288
+states: 609 generated, 305 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=304 Evaluate=304
 VERDICT: PASS
 ```
 
